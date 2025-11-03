@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Galery - Sitio Ficticio</title>
+  <style>
+    /* --- RESET --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Cormorant Garamond", serif;
+      background-color: #f6f4ef;
+      color: #1c1c1c;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- HEADER --- */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background-color: #f4f4f4;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      height: 500px;
+      background-image: url('gallery-hero.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-text {
+      flex: 1;
+      padding: 4rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .hero-links a {
+      color: #000;
+    }
+
+    /* --- SECTION CTA --- */
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5rem 10%;
+      background-color: #faf7f2;
+    }
+
+    .cta-text {
+      flex: 1;
+      min-width: 300px;
+      padding-right: 2rem;
+    }
+
+    .cta-text h2 {
+      font-size: 2rem;
+      color: #0c1b44;
+      margin-bottom: 1rem;
+    }
+
+    .cta-text p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-text button {
+      background-color: #c6a166;
+      border: none;
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-text button:hover {
+      background-color: #b08a54;
+    }
+
+    .cta img {
+      flex: 1;
+      max-width: 350px;
+      border-radius: 6px;
+      margin-top: 2rem;
+    }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials {
+      background-color: #0c1b44;
+      color: #fff;
+      text-align: center;
+      padding: 5rem 10%;
+    }
+
+    .testimonials h3 {
+      color: #c6a166;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .card {
+      border: 1px solid #c6a166;
+      padding: 1.5rem;
+      width: 250px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+
+    /* --- SERVICES --- */
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5rem 10%;
+      background-color: #fff;
+    }
+
+    .services img {
+      max-width: 400px;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .services-text {
+      flex: 1;
+      min-width: 300px;
+      padding-left: 2rem;
+    }
+
+    .services-text h3 {
+      font-size: 2rem;
+      color: #0c1b44;
+      margin-bottom: 1rem;
+    }
+
+    .services-text ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .services-text li {
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .services-text li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #c6a166;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: #f2eee9;
+      padding: 4rem 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    footer div {
+      margin-bottom: 2rem;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    footer h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo {
+      font-family: "Playfair Display", serif;
+      text-align: right;
+      font-weight: 600;
+      color: #0c1b44;
+    }
+
+    @media (max-width: 768px) {
+      .hero-image, .cta, .services {
+        flex-direction: column;
+        text-align: center;
+      }
+      .cta-text, .services-text {
+        padding: 0;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-logo {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero-image"></div>
+    <div class="hero-text">
+      <h1>Cloud Art Gallery</h1>
+      <p>Conoce a nuestros artistas emergentes</p>
+       <p>Sitio Ficticio con propósitos académicos</p>
+      <div class="hero-links">
+        <a href="#work">View my work</a>
+        <a href="#contact">Contact me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="cta">
+    <div class="cta-text">
+      <h2>¿Quieres que todos vean tu trabajo?</h2>
+      <p>Este es un master copy realizado por un artista emergente. ¿Quieres mostrar tus ejercicios?</p>
+      <button>Contáctanos</button>
+    </div>
+    <img src="artwork.jpg" alt="Obra artística">
+  </section>
+
+  <section class="testimonials">
+    <h3>Por qué participar en nuestras exhibiciones</h3>
+    <div class="cards">
+      <div class="card">
+        <p>Sin cobro por presentar tu obra</p>
+        <p><i>- Hannah Morales</i></p>
+      </div>
+      <div class="card">
+        <p>Mucha exposición</p>
+        <p><i>- Teddy Yuhui</i></p>
+      </div>
+      <div class="card">
+        <p>Logré vender todas mis obras</p>
+        <p><i>- Lorna Alvarado</i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <img src="meeting.jpg" alt="Reunión profesional">
+    <div class="services-text">
+      <h3>Nuestros Servicios</h3>
+      <p>Compartimos tu trabajo en la galería digital o física.</p>
+      <ul>
+        <li>Puedes vender tus obras</li>
+        <li>Te damos a conocer</li>
+        <li>No hay cobro por exponer tus primeras obras</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <h4>Contact Us</h4>
+      <p>📍 123 Anywhere St. <br> Any City, ST 12345</p>
+      <p>📞 (123) 456-7890</p>
+      <p>📧 hello@reallygreatsite.com</p>
+    </div>
+    <div>
+      <h4>Office Hours</h4>
+      <p>Monday to Friday<br>9:00 am to 6:00 pm</p>
+      <p>Saturday<br>9:00 am to 12 noon</p>
+      <p>Closed on Sundays</p>
+    </div>
+    <div class="footer-logo">
+      <p>Follow us online</p>
+      <p>🌐 CLOUD GALLERY</p>
+    </div>
+  </footer>
+
+</body>
+</html>
